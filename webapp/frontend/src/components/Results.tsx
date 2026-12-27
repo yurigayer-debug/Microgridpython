@@ -250,8 +250,8 @@ export function Results({ r }: { r: Resultado }) {
           {bateria ? <Plot data={bateria.data} layout={bateria.layout} /> : <p className="muted">Sem bateria nesta simulação.</p>}
         </div>}
         <div className="chart-block"><h3>Perdas do sistema (ano 1)</h3>
-          <table><thead><tr><th>Etapa</th><th>Valor</th></tr></thead>
-            <tbody>{perdas.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+          <div className="table-wrap"><table><thead><tr><th>Etapa</th><th>Valor</th></tr></thead>
+            <tbody>{perdas.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
         </div>
       </div>
 

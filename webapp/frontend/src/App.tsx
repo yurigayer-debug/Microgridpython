@@ -121,7 +121,7 @@ export default function App() {
         </div>
       </header>
       <main>
-        <div hidden={pagina !== "simulacao"} style={{ display: pagina === "simulacao" ? "grid" : "none", gap: 18 }}>
+        <div className="pagina" hidden={pagina !== "simulacao"}>
           <DataPanel esquema={esquema} lat={values.local?.latitude as number} lon={values.local?.longitude as number}
             clima={clima} carga={carga} onClima={setClima} onCarga={setCarga} />
           <section className="card">

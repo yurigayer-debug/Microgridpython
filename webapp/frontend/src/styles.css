@@ -96,8 +96,13 @@ main { max-width: 1280px; margin: 0 auto; padding: 20px 16px 40px; display: grid
   display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
   background: var(--accent); color: var(--accent-ink); font-size: 13px;
 }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+/* filhos de grade podem encolher abaixo do conteúdo (gráficos e tabelas rolam dentro do próprio bloco) */
+main > *, .two-col > *, .card, .panel, .chart-block, .fieldset > *, .tiles > * { min-width: 0; }
+main { grid-template-columns: minmax(0, 1fr); }
+.pagina { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.js-plotly-plot, .chart { max-width: 100%; }
 .panel { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface-1); }
 .panel h3 { margin-top: 0; }
 .hint { color: var(--text-secondary); font-size: 13px; margin: 6px 0 10px; }
@@ -201,3 +206,4 @@ td button.link { padding: 2px 8px; font-size: 12px; }
 .note { font-size: 13px; color: var(--text-secondary); background: var(--surface-2); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
 .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-secondary); margin-left: 6px; }
 .chart.tall { height: 420px; }
+.pagina[hidden] { display: none; }
